@@ -550,5 +550,82 @@ b.className="";void b.offsetWidth;b.className=big?"lit gold":"lit";
 try{ac=ac||new AudioContext();ac.resume();[0,1,2,3,4,5,6,7].forEach(i=>tone(200+i*70,i*.14,.12));(big?[523,659,784,1047,1319]:[392,523,659]).forEach((f,i)=>tone(f,1.3+i*.13,.6))}catch(x){}});
 const base=show;show=function(){base();labels();cards()};draw()})();
 </script>
+<style>
+#stx{margin:14px 0}
+#stx summary{font-weight:800;cursor:pointer;margin:8px 0}
+.st{display:grid;grid-template-columns:1fr 66px 48px 52px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);text-align:center}
+.st span{text-align:start}.st input{width:100%!important;text-align:center;padding:4px!important}
+.st b{font-size:18px}.st em{font-style:normal;font-weight:800;color:#3ee37f;direction:ltr}
+.st em.dn{color:#ff5470}
+</style>
+<script>
+(()=>{const T=(a,e)=>lang==="ar"?a:e,EX="ex";
+const S=[["وعي هجومي","Offensive awareness",3,93,97],["التحكم في الكرة","Ball control",2,87,91],["جري بالكرة","Dribbling",2,90,93],["الاستحواذ في المساحات الضيقة","Tight possession",2,85,88],["التمريرات المنخفضة","Low pass",1,70,72],["التمريرات المرتفعة","Lofted pass",1,68,70],["إنهاء الهجمة","Finishing",0,92,97],["مهارة الرأس","Heading",5,59,61],["مهارة تسديد الركلة","Set piece taking",0,79,81],["انحناء","Curl",0,82,84],["السرعة","Speed",4,90,96],["التسارع","Acceleration",3,96,100],["قوة في الركل","Kicking power",4,85,91],["القفز","Jumping",5,64,69],["الالتحام الجسدي","Physical contact",5,77,82],["توازن","Balance",3,90,93],["وعي دفاعي","Defensive awareness",6,43,45],["قطع الكرة","Ball winning",6,44,45],["الشراسة","Aggression",6,42,43],["احتكاك دفاعي","Defensive engagement",6,42,43]];
+let base={},open1=true,open2=false,prev={};
+try{base=JSON.parse(localStorage.getItem("stats"))||{}}catch(e){}
+function paint(){const c=$("calc");if($("stx"))return;const boxes=c.querySelector(".chipsb");if(!boxes)return;
+const pts=[...boxes.querySelectorAll(".sc b")].map(b=>+b.textContent),mine=base[sel]||{},now={};
+const d=document.createElement("div");d.id="stx";
+const rows=S.map(([a,e,g],i)=>{const v=mine[i],add=pts[g]||0;now[i]=add;const was=prev.id===sel?prev.v[i]:add,diff=add-was;
+return`<div class="st"><span>${T(a,e)}</span><input type="number" min="0" max="120" inputmode="numeric" data-st="${i}" value="${v??""}" aria-label="${T(a,e)}" placeholder="—"><b>${v!=null?v+add:"—"}</b><em class="${diff<0?"dn":""}">${diff<0?"▼"+-diff:diff>0?"▲"+diff:add?"+"+add:""}</em></div>`}).join("");
+prev={id:sel,v:now};
+d.innerHTML=`<details ${open1?"open":""}><summary>${T("أرقام اللاعب: شنو يزيد وشنو ينقص","Player stats: what goes up and down")}</summary><p class="mut">${T("اكتب أرقام لاعبك قبل التطوير (بدون نقاط) بالخانة، وبعدين اضغط + و − بالمربعات. الحساب تقريبي: كل نقطة = +1.","Type your player's numbers before development (no points), then use + and − on the boxes. Approximate: each point = +1.")}</p><div class="st"><span></span><span>${T("قبل","Before")}</span><span>${T("بعد","After")}</span><span></span></div>${rows}</details>
+<details ${open2?"open":""}><summary>${T("مثال حقيقي من اللعبة (66 نقطة)","Real example from the game (66 points)")}</summary><p><bdi dir="ltr">SHO 10 · PAS 0 · DRI 6 · DEX 12 · LBS 8 · AER 4</bdi></p>${S.map(([a,e,g,x,y])=>`<div class="st"><span>${T(a,e)}</span><span>${x}</span><b>${y}</b><em>+${y-x}</em></div>`).join("")}</details>`;
+boxes.after(d);const ds=d.querySelectorAll("details");ds[0].ontoggle=()=>open1=ds[0].open;ds[1].ontoggle=()=>open2=ds[1].open}
+$("calc").addEventListener("change",e=>{const i=e.target.dataset.st;if(i==null)return;e.stopPropagation();const v=e.target.value;base[sel]=base[sel]||{};if(v==="")delete base[sel][i];else base[sel][i]=Math.max(0,Math.min(120,+v));try{localStorage.setItem("stats",JSON.stringify(base))}catch(x){}
+const row=e.target.closest(".st"),add=prev.v[i]||0;row.querySelector("b").textContent=v===""?"—":base[sel][i]+add});
+new MutationObserver(paint).observe($("calc"),{childList:true});
+const sh=show;show=function(){sh();paint()};draw()})();
+</script>
+<style>
+#stx{display:none}
+#gm{background:#000;color:#fff;border-radius:16px;padding:14px;margin-top:20px;scroll-margin-top:64px}
+#gm h2{color:#ffee00;margin:0}
+.gh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.badge{background:#ff8a00;border-radius:99px;padding:2px 16px;font-weight:800;direction:ltr}
+.ctr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;position:sticky;top:56px;background:#000;padding:6px 0;z-index:4}
+.ct{display:flex;align-items:center;justify-content:space-between;background:#1f1f23;border-radius:10px;padding:4px;direction:ltr}
+.ct small{width:38px;font-weight:800;text-align:center}.ct b{font-size:18px}
+#gm .ct button{width:34px;height:34px;border:0;border-radius:8px;background:#2c2c31;color:#1e90ff;font-weight:800;font-size:20px;padding:0;cursor:pointer}
+#gm .ct button:disabled{color:#666}
+.gr1{display:grid;grid-template-columns:1fr 66px 58px 10px;gap:8px;align-items:center;padding:8px 6px;background:#1f1f23;border-bottom:1px solid #333}
+#gm .gr1 input{width:100%;background:transparent;border:1px dashed #555;border-radius:8px;text-align:center;font:800 17px Alexandria,Tahoma;padding:2px;margin:0}
+.gr1 b{font-size:19px;text-align:center}.dot{width:9px;height:9px;border-radius:50%}
+#gm .rs{background:#1e90ff;color:#fff;border:0;border-radius:10px;padding:8px 18px;margin-top:10px;cursor:pointer}
+@media (max-width:600px){.ctr{grid-template-columns:1fr 1fr;position:static}}
+</style>
+<script>
+(()=>{const T=(a,e)=>lang==="ar"?a:e,EXP=[10,0,6,12,8,4,0],C=["SHO","PAS","DRI","DEX","LBS","AER","DEF"],MAX=66;
+const S=[["وعي هجومي","Offensive awareness",3,93,97],["التحكم في الكرة","Ball control",2,87,91],["جري بالكرة","Dribbling",2,90,93],["الاستحواذ في المساحات الضيقة","Tight possession",2,85,88],["التمريرات المنخفضة","Low pass",1,70,72],["التمريرات المرتفعة","Lofted pass",1,68,70],["إنهاء الهجمة","Finishing",0,92,97],["مهارة الرأس","Heading",5,59,61],["مهارة تسديد الركلة","Set piece taking",0,79,81],["انحناء","Curl",0,82,84],["السرعة","Speed",4,90,96],["التسارع","Acceleration",3,96,100],["قوة في الركل","Kicking power",4,85,91],["القفز","Jumping",5,64,69],["الالتحام الجسدي","Physical contact",5,77,82],["توازن","Balance",3,90,93],["وعي دفاعي","Defensive awareness",6,43,45],["قطع الكرة","Ball winning",6,44,45],["الشراسة","Aggression",6,42,43],["احتكاك دفاعي","Defensive engagement",6,42,43]];
+let pts=EXP.slice(),mine=S.map(s=>s[3]);
+try{const d=JSON.parse(localStorage.getItem("gm"));if(d){pts=d.p;mine=d.m}}catch(e){}
+const cost=v=>{let c=0;for(let i=1;i<=v;i++)c+=Math.ceil(i/4);return c},col=v=>v<70?"#ff3b0f":v<80?"#ffb300":v<90?"#9dff00":"#00ffaa";
+const g=document.createElement("section");g.id="gm";$("calc").before(g);
+function paint(){const left=MAX-pts.reduce((a,v)=>a+cost(v),0);
+g.innerHTML=`<div class="gh"><h2>${T("تقدم اللاعب","Player progression")}</h2><span class="badge">${left}/${MAX}</span></div><div class="ctr">${C.map((c,i)=>`<div class="ct"><small>${c}</small><button type="button" data-g="${i}" data-d="-1" aria-label="- ${c}" ${pts[i]?"":"disabled"}>‹</button><b>${pts[i]}</b><button type="button" data-g="${i}" data-d="1" aria-label="+ ${c}" ${pts[i]>=16||cost(pts[i]+1)-cost(pts[i])>left?"disabled":""}>›</button></div>`).join("")}</div>${S.map(([a,e,k,x,y],i)=>{const m=mine[i],n=m+(y-x)+pts[k]-EXP[k];return`<div class="gr1"><span>${T(a,e)}</span><input type="number" data-x="${i}" value="${m}" style="color:${col(m)}" aria-label="${T(a,e)}"><b style="color:${col(n)}">${n}</b><i class="dot" style="background:${n>m?"#2fd158":n<m?"#ff453a":"transparent"}"></i></div>`}).join("")}<button type="button" class="rs" data-r="1">${T("رجّع مثل الصورة","Reset to screenshot")}</button><p style="color:#aaa;font-size:13px">${T("اضغط ‹ › حتى تشوف الأرقام تزيد وتنقص. تكدر تغيّر الرقم اللي بالإطار بأرقام لاعبك. الحساب تقريبي.","Use ‹ › to see numbers change. Edit the boxed numbers to match your player. Approximate.")}</p>`}
+const save=()=>{try{localStorage.setItem("gm",JSON.stringify({p:pts,m:mine}))}catch(e){}};
+g.onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.dataset.r){pts=EXP.slice();mine=S.map(s=>s[3])}else pts[+b.dataset.g]+=+b.dataset.d;save();paint()};
+g.onchange=e=>{e.stopPropagation();const i=e.target.dataset.x;if(i==null)return;mine[i]=Math.max(0,Math.min(120,+e.target.value||0));save();paint()};
+$("nav").addEventListener("click",e=>{if(e.target.dataset.n==="calc"){e.stopImmediatePropagation();g.scrollIntoView({behavior:"smooth"})}},true);
+let l;const base=show;show=function(){base();if(l!==lang){l=lang;paint()}};draw()})();
+</script>
+<style>
+#home .tabs{grid-template-columns:repeat(3,1fr)}
+#home .tabs button{font-size:clamp(13px,3.6vw,18px);padding:12px 4px}
+#cz .sw{display:flex;gap:8px;justify-content:center;margin-top:14px}
+#cz .sw button{font:600 14px Alexandria,Tahoma,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
+#cz .sw button[aria-pressed=true]{background:#2ee6ff;color:#080a45}
+</style>
+<script>
+(()=>{const T=(a,e)=>lang==="ar"?a:e,c=$("calc"),g=$("gm"),h=c.parentNode,tabs=document.querySelector("#home .tabs");
+const b=document.createElement("button");b.type="button";b.dataset.t="cz";b.setAttribute("role","tab");b.setAttribute("aria-selected","false");tabs.append(b);
+const z=document.createElement("div");z.id="cz";z.hidden=true;z.innerHTML='<div class="sw"><button type="button" data-v="gm" aria-pressed="true"></button><button type="button" data-v="calc" aria-pressed="false"></button></div>';
+$("home").append(z);z.append(g,c);c.onclick=h.onclick;c.onchange=h.onchange;c.hidden=true;
+const sw=z.querySelector(".sw");
+sw.onclick=e=>{const v=e.target.dataset.v;if(!v)return;g.hidden=v!=="gm";c.hidden=v!=="calc";sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v))};
+tabs.addEventListener("click",e=>{if(e.target.dataset.t)z.hidden=e.target.dataset.t!=="cz"});
+document.addEventListener("click",e=>{if(e.target.dataset.n==="calc"){b.click();sw.querySelector('[data-v="gm"]').click()}},true);
+const base=show;show=function(){base();b.textContent=T("الحاسبة","Calculator");const [x,y]=sw.querySelectorAll("button");x.textContent=T("العداد","Counter");y.textContent=T("حاسبة التطوير","Build calculator")};draw()})();
+</script>
 </body>
 </html>
